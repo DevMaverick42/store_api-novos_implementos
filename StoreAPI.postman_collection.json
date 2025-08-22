@@ -1,0 +1,62 @@
+{
+  "info": {
+    "name": "Store API",
+    "_postman_id": "85ecc832-dd3b-4a05-a379-800d58f3c4b4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List products (paginated & filtered)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/products?name=phone&limit=5&offset=0&sort=name,-price",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "phone"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            },
+            {
+              "key": "sort",
+              "value": "name,-price"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Phone X\", \"quantity\": 10, \"price\": 1999.9, \"status\": true}"
+        },
+        "url": "http://localhost:8000/products"
+      }
+    }
+  ]
+}

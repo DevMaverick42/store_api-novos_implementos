@@ -1,3 +1,39 @@
+# Store API — Melhorias
+
+## O que foi melhorado em relação ao ZIP anterior
+
+- Paginação e filtros no `GET /products`: `name`, `status`, `min_price`, `max_price`, `limit`, `offset`, `sort` (ex.: `sort=name,-price`).
+- Validações adicionais (Pydantic): `price > 0`, `quantity >= 0`.
+- `.env.example` com `DATABASE_URL` para facilitar o setup.
+- Documentação de uso atualizada (rodar com Poetry ou pip; subir MongoDB via Docker).
+- Postman Collection (`StoreAPI.postman_collection.json`) com exemplos prontos.
+- README reorganizado com passos rápidos e links úteis.
+
+## Como rodar
+```bash
+cd store_api
+docker-compose up -d
+cp .env.example .env
+poetry install
+poetry run uvicorn store.main:app --reload
+# ou
+pip install fastapi uvicorn pydantic pydantic-settings motor
+uvicorn store.main:app --reload
+```
+
+## Endpoints principais
+- `POST /products`
+- `GET /products` com filtros e paginação:  
+  `GET /products?name=phone&status=true&min_price=100&max_price=2000&limit=10&offset=0&sort=name,-price`
+- `GET /products/{id}`
+- `PATCH /products/{id}`
+- `DELETE /products/{id}`
+
+## Links
+- Swagger: http://localhost:8000/docs
+- Redoc: http://localhost:8000/redoc
+```
+
 # TDD Project
 
 ## O que é TDD?
